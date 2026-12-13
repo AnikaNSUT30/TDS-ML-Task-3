@@ -529,4 +529,136 @@ with tab_cmp:
         ev["actual_final"],
         ev["pred_final"][name],
         s=34,
-        alpha=0
+        alpha=0.75,
+        marker=mk,
+        color=MODEL_COLORS[name],
+        edgecolor=SURFACE,
+        linewidth=0.5,
+        label=name,
+    )
+  ax.set_xlabel("Actual final average (test set)")
+  ax.set_ylabel("Predicted final average")
+  ax.set_title(
+      "Actual vs predicted final average", loc="left", fontsize=11, color=INK
+  )
+  style_axes(ax, grid_axis="both")
+  ax.legend(frameon=False, fontsize=8.5, labelcolor=INK)
+  fig.tight_layout()
+  st.pyplot(fig)
+  plt.close(fig)
+
+  with st.expander("Per-target regression metrics (MAE and R²)"):
+    pt = pd.concat(ev["per_target"], axis=1)
+    st.dataframe(pt.style.format("{:.3f}"), width="stretch")
+
+  st.divider()
+
+  # ---- Classification ----
+  st.subheader("Classification models")
+  clf = ev["clf_table"]
+  st.dataframe(
+      highlight(clf.style.format("{:.3f}"), "max"),
+      width="stretch",
+  )
+  st.caption(
+      "Precision, recall and F1 are weighted averages over the three tiers"
+      " (High ≥ 80, Average 60 to < 80, Low < 60)."
+  )
+
+  fig, ax = new_fig(8.5, 3.8)
+  metrics = list(clf.columns)
+  xs = np.arange(len(metrics))
+  w = 0.36
+  for i, name in enumerate((LR_NAME, RF_NAME)):
+    vals = [clf.loc[name, k] for k in metrics]
+    bars = ax.bar(
+        xs + (i - 0.5) * (w + 0.03),
+        vals,
+        w,
+        color=MODEL_COLORS[name],
+        label=("Logistic Regression" if i == 0 else RF_NAME),
+    )
+    for b, v in zip(bars, vals):
+      ax.text(
+          b.get_x() + b.get_width() / 2,
+          v + 0.012,
+          f"{v:.2f}",
+          ha="center",
+          fontsize=8.5,
+          color=INK,
+      )
+  ax.set_xticks(xs)
+  ax.set_xticklabels(metrics)
+  ax.set_ylim(0, 1.05)
+  ax.set_title(
+      "Classification metrics (higher is better)", loc="left", fontsize=11, color=INK
+  )
+  style_axes(ax)
+  ax.legend(
+      frameon=False,
+      fontsize=8.5,
+      labelcolor=INK,
+      loc="lower right",
+      bbox_to_anchor=(1.0, 1.0),
+      ncol=2,
+  )
+  fig.tight_layout()
+  st.pyplot(fig)
+  plt.close(fig)
+
+  st.markdown(
+      "**Confusion matrices (test set)** – rows are actual tier, columns are"
+      " predicted tier."
+  )
+  cm_cols = st.columns(2)
+  for col, (name, title) in zip(
+      cm_cols, [(LR_NAME, "Logistic Regression"), (RF_NAME, "Random Forest")]
+  ):
+    with col:
+      cm = ev["cms"][name]
+      fig, ax = new_fig(4.6, 4.0)
+      ax.imshow(cm, cmap="Blues", vmin=0, vmax=cm.max())
+      ax.set_xticks(range(3))
+      ax.set_yticks(range(3))
+      ax.set_xticklabels(TIERS)
+      ax.set_yticklabels(TIERS)
+      for i in range(3):
+        for j in range(3):
+          ax.text(
+              j,
+              i,
+              int(cm[i, j]),
+              ha="center",
+              va="center",
+              fontsize=12,
+              color="white" if cm[i, j] > cm.max() * 0.55 else "#111827",
+          )
+      ax.set_xlabel("Predicted tier")
+      ax.set_ylabel("Actual tier")
+      ax.set_title(title, loc="left", fontsize=11, color=INK)
+      ax.tick_params(colors=MUTED, labelsize=9)
+      for s in ax.spines.values():
+        s.set_visible(False)
+      ax.xaxis.label.set_color(MUTED)
+      ax.yaxis.label.set_color(MUTED)
+      fig.tight_layout()
+      st.pyplot(fig)
+      plt.close(fig)
+
+  with st.expander("Per-tier precision / recall / F1"):
+    rc = st.columns(2)
+    for col, (name, title) in zip(
+        rc, [(LR_NAME, "Logistic Regression"), (RF_NAME, "Random Forest")]
+    ):
+      col.markdown(f"**{title}**")
+      col.dataframe(
+          ev["reports"][name].style.format({
+              "precision": "{:.2f}",
+              "recall": "{:.2f}",
+              "f1-score": "{:.2f}",
+              "support": "{:.0f}",
+          }),
+          width="stretch",
+      )
+
+#
