@@ -1,9 +1,4 @@
-"""ML Score Prediction Challenge - Round 3 | The Debugging Society.
-
-Predicts Rounds 3-5, the final five-round average and the performance tier from
-Round 1 and Round 2 scores, compares regression and classification models,
-inspects anomalous values (-50, 0, out-of-range), and documents the synthetic data.
-"""
+"""ML Score Prediction Challenge - Round 3 | The Debugging Society."""
 
 import os
 
@@ -23,14 +18,13 @@ from sklearn.metrics import (
 )
 from sklearn.model_selection import train_test_split
 
-# ----------------------------------------------------------------------------
-# EDIT THESE: your personal details
-# ----------------------------------------------------------------------------
+# ============================================================================
+# [0] PERSONAL DETAILS & CONSTANTS (EDIT SCORES / NAME HERE)
+# ============================================================================
 STUDENT_NAME = "Anika Mittal"
 ROUND_1 = 50.0
 ROUND_2 = 100.0
-MY_ROUND_3_PREDICTION = 79.49  # my own submitted Round 3 prediction
-# ----------------------------------------------------------------------------
+MY_ROUND_3_PREDICTION = 79.49
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 TARGETS = ["round_3", "round_4", "round_5", "final_average"]
@@ -38,20 +32,19 @@ TIERS = ["Low", "Average", "High"]
 LR_NAME = "Linear / Logistic"
 RF_NAME = "Random Forest"
 
-# The Debugging Society palette: deep black + electric/cobalt blue + contrast accents
 BG_DARK = "#070B12"
 SURFACE = "#0D1524"
-SURFACE_ALT = "#121D32"
 INK_LIGHT = "#F1F6FC"
-BLUE = "#2B8CFF"  # Linear / Logistic Regression
-ORANGE = "#F47230"  # Random Forest
-ALERT_RED = "#FF5A6E"  # Anomalous / unattempted flag
+BLUE = "#2B8CFF"
+ORANGE = "#F47230"
 INK = "#E6EFFA"
 MUTED = "#94A8C4"
 GRID = "#1C2B45"
-NEUTRAL = "#647896"
 MODEL_COLORS = {LR_NAME: BLUE, RF_NAME: ORANGE}
 
+# ============================================================================
+# [1] PAGE CONFIG, CSS THEME & HELPERS (EDIT COLORS / SPACING HERE)
+# ============================================================================
 st.set_page_config(
     page_title="ML Score Prediction – Round 3 | The Debugging Society",
     layout="wide",
@@ -61,34 +54,24 @@ st.markdown(
     f"""
     <style>
         .stApp {{
-            background: linear-gradient(180deg, #0B1322 0%, {BG_DARK} 280px, {BG_DARK} 100%);
+            background-color: {BG_DARK};
             color: {INK_LIGHT};
         }}
         .block-container {{
-            padding-top: 1.6rem;
+            padding-top: 1.5rem;
             padding-bottom: 2.5rem;
-            max-width: 1180px;
+            max-width: 1140px;
         }}
         h1, h2, h3 {{
             color: {INK_LIGHT} !important;
-            font-weight: 650 !important;
-            letter-spacing: -0.015em;
-        }}
-        h2 {{
-            font-size: 1.25rem !important;
-            margin-top: 1.1rem !important;
-            margin-bottom: 0.6rem !important;
+            font-weight: 600 !important;
+            letter-spacing: -0.01em;
         }}
         .tds-header {{
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 16px 22px;
-            margin-bottom: 18px;
-            border-radius: 12px;
+            padding: 14px 18px;
+            border-radius: 10px;
             background: {SURFACE};
-            border: 1px solid rgba(43, 140, 255, 0.24);
+            border: 1px solid rgba(43, 140, 255, 0.22);
         }}
         .tds-eyebrow {{
             font-size: 0.72rem;
@@ -96,61 +79,20 @@ st.markdown(
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: #68B5FF;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }}
         .tds-title {{
             margin: 0;
-            font-size: 1.5rem;
-            line-height: 1.2;
+            font-size: 1.45rem;
+            line-height: 1.25;
             color: {INK_LIGHT};
         }}
         .tds-subtitle {{
-            margin: 5px 0 0 0;
-            font-size: 0.88rem;
+            margin: 4px 0 0 0;
+            font-size: 0.86rem;
             color: {MUTED};
         }}
-        .tds-pill {{
-            padding: 6px 12px;
-            border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #A8D4FF;
-            background: rgba(43, 140, 255, 0.12);
-            border: 1px solid rgba(43, 140, 255, 0.28);
-            white-space: nowrap;
-        }}
-        div[data-testid="stMetric"] {{
-            background-color: {SURFACE};
-            border: 1px solid rgba(43, 140, 255, 0.18);
-            border-radius: 10px;
-            padding: 12px 16px;
-        }}
-        div[data-testid="stMetric"] label {{
-            color: {MUTED} !important;
-            font-size: 0.8rem !important;
-        }}
-        div[data-testid="stMetric"] [data-testid="stMetricValue"] {{
-            color: {INK_LIGHT} !important;
-            font-size: 1.35rem !important;
-            font-weight: 700 !important;
-        }}
-        div[data-baseweb="tab-list"] {{
-            gap: 8px;
-            border-bottom: 1px solid rgba(43, 140, 255, 0.18);
-            margin-bottom: 14px;
-        }}
-        button[data-baseweb="tab"] {{
-            padding: 10px 16px !important;
-            color: {MUTED} !important;
-            font-weight: 600 !important;
-            border-radius: 8px 8px 0 0 !important;
-        }}
-        button[data-baseweb="tab"][aria-selected="true"] {{
-            color: #68B5FF !important;
-            background-color: rgba(43, 140, 255, 0.08) !important;
-            border-bottom: 2px solid {BLUE} !important;
-        }}
-        .anomaly-box {{
+        .tds-card {{
             padding: 14px 18px;
             border-radius: 10px;
             background: {SURFACE};
@@ -159,6 +101,30 @@ st.markdown(
             border-right: 1px solid rgba(43, 140, 255, 0.14);
             border-bottom: 1px solid rgba(43, 140, 255, 0.14);
             margin-bottom: 12px;
+        }}
+        div[data-testid="stMetric"] {{
+            background-color: {SURFACE};
+            border: 1px solid rgba(43, 140, 255, 0.16);
+            border-radius: 10px;
+            padding: 10px 14px;
+        }}
+        div[data-testid="stMetric"] label {{
+            color: {MUTED} !important;
+            font-size: 0.78rem !important;
+        }}
+        div[data-testid="stMetric"] [data-testid="stMetricValue"] {{
+            color: {INK_LIGHT} !important;
+            font-size: 1.3rem !important;
+            font-weight: 650 !important;
+        }}
+        button[data-baseweb="tab"] {{
+            padding: 9px 14px !important;
+            color: {MUTED} !important;
+            font-weight: 600 !important;
+        }}
+        button[data-baseweb="tab"][aria-selected="true"] {{
+            color: #68B5FF !important;
+            border-bottom: 2px solid {BLUE} !important;
         }}
     </style>
     """,
@@ -174,11 +140,7 @@ def find_logo():
   return None
 
 
-# ----------------------------------------------------------------------------
-# Helpers
-# ----------------------------------------------------------------------------
 def tier_from_average(avg: float) -> str:
-  """Rule from the brief: High >= 80, Average 60 to <80, Low < 60."""
   if avg >= 80:
     return "High"
   if avg >= 60:
@@ -187,7 +149,6 @@ def tier_from_average(avg: float) -> str:
 
 
 def classify_anomaly(val: float) -> str:
-  """Flags special/anomalous score values outside standard 1-100 attempts."""
   if val == -50:
     return "Unattempted (-50)"
   if val == 0:
@@ -224,9 +185,9 @@ def highlight(styler, best="min", subset=None):
   return fn(axis=0, subset=subset, props=props)
 
 
-# ----------------------------------------------------------------------------
-# Loading models + data, and evaluating on the held-out test split
-# ----------------------------------------------------------------------------
+# ============================================================================
+# [2] DATA & MODEL LOADING + TEST EVALUATION
+# ============================================================================
 @st.cache_resource
 def load_models():
   return {
@@ -244,12 +205,10 @@ def load_data():
 
 @st.cache_data
 def evaluate():
-  """Re-creates the notebook's test splits (random_state=42) and scores the saved models."""
   m = load_models()
   df = load_data()
   X = df[["round_1", "round_2"]]
 
-  # Regression (80/20 split, same as notebook)
   y = df[TARGETS]
   _, X_te, _, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
   reg_rows, per_target, preds = {}, {}, {}
@@ -272,7 +231,6 @@ def evaluate():
     )
   reg_table = pd.DataFrame(reg_rows).T
 
-  # Classification (80/20 stratified split, same as notebook)
   yc = df["performance_category"]
   _, Xc_te, _, yc_te = train_test_split(
       X, yc, test_size=0.2, random_state=42, stratify=yc
@@ -321,9 +279,6 @@ except FileNotFoundError as exc:
   )
   st.stop()
 
-# ----------------------------------------------------------------------------
-# ML predictions for MY scores (computed once)
-# ----------------------------------------------------------------------------
 X_me = pd.DataFrame({"round_1": [ROUND_1], "round_2": [ROUND_2]})
 reg_out = {
     LR_NAME: models["lr_reg"].predict(X_me)[0],
@@ -335,9 +290,9 @@ clf_out = {
 }
 current_avg = (ROUND_1 + ROUND_2) / 2
 
-# ----------------------------------------------------------------------------
-# Header (single logo + The Debugging Society identity)
-# ----------------------------------------------------------------------------
+# ============================================================================
+# [3] HEADER, TOP METRICS & TAB NAVIGATION
+# ============================================================================
 logo_path = find_logo()
 h_logo, h_main = st.columns([0.1, 0.9], vertical_alignment="center")
 with h_logo:
@@ -347,12 +302,9 @@ with h_main:
   st.markdown(
       """
       <div class="tds-header">
-          <div>
-              <div class="tds-eyebrow">The Debugging Society • ML-Task-3</div>
-              <h1 class="tds-title">ML Score Prediction – Round 3</h1>
-              <p class="tds-subtitle">Predicts Rounds 3–5, final five-round average and performance tier from Round 1 and Round 2 scores.</p>
-          </div>
-          <div class="tds-pill">The Debugging Society</div>
+          <div class="tds-eyebrow">The Debugging Society • ML-Task-3</div>
+          <h1 class="tds-title">ML Score Prediction – Round 3</h1>
+          <p class="tds-subtitle">Predicts Rounds 3–5, final five-round average and performance tier from Round 1 and Round 2 scores.</p>
       </div>
       """,
       unsafe_allow_html=True,
@@ -371,9 +323,9 @@ tab_pred, tab_cmp, tab_anom, tab_data = st.tabs([
     "About the Data",
 ])
 
-# ----------------------------------------------------------------------------
-# Tab 1: predictions
-# ----------------------------------------------------------------------------
+# ============================================================================
+# [4] TAB 1: MY ML PREDICTIONS
+# ============================================================================
 with tab_pred:
   st.subheader("My Round 3 prediction")
   p1, p2 = st.columns([1, 2.4])
@@ -398,11 +350,6 @@ with tab_pred:
         "Tier (from predicted avg)": tier_from_average(float(o[3])),
     })
   st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-  st.caption(
-      "Regression and classification are separate models: *Tier (classifier)*"
-      " predicts the tier directly from R1 and R2, while *Tier (from predicted"
-      " avg)* applies the 80 / 60 thresholds to the regression output."
-  )
 
   st.subheader("Score trend")
   fig, ax = new_fig(8.5, 4.0)
@@ -461,9 +408,9 @@ with tab_pred:
   st.pyplot(fig)
   plt.close(fig)
 
-# ----------------------------------------------------------------------------
-# Tab 2: model comparison
-# ----------------------------------------------------------------------------
+# ============================================================================
+# [5] TAB 2: MODEL COMPARISON
+# ============================================================================
 with tab_cmp:
   st.caption(
       f"Metrics are computed on a held-out test set of {ev['n_test']} synthetic"
@@ -482,11 +429,6 @@ with tab_cmp:
           subset=["R²"],
       ),
       width="stretch",
-  )
-  best_reg = reg["R²"].idxmax()
-  st.markdown(
-      f"**{best_reg}** achieves lower error and higher R² on the held-out test"
-      " split (highlighted = best across R3, R4, R5, and final average)."
   )
 
   g1, g2 = st.columns(2)
@@ -584,21 +526,15 @@ with tab_cmp:
   plt.close(fig)
 
   with st.expander("Per-target regression metrics (MAE and R²)"):
-    pt = pd.concat(ev["per_target"], axis=1)
-    st.dataframe(pt.style.format("{:.3f}"), width="stretch")
+    st.dataframe(
+        pd.concat(ev["per_target"], axis=1).style.format("{:.3f}"),
+        width="stretch",
+    )
 
   st.divider()
-
   st.subheader("Classification models")
   clf = ev["clf_table"]
-  st.dataframe(
-      highlight(clf.style.format("{:.3f}"), "max"),
-      width="stretch",
-  )
-  st.caption(
-      "Precision, recall and F1 are weighted averages over the three tiers"
-      " (High ≥ 80, Average 60 to < 80, Low < 60)."
-  )
+  st.dataframe(highlight(clf.style.format("{:.3f}"), "max"), width="stretch")
 
   fig, ax = new_fig(8.5, 3.7)
   metrics = list(clf.columns)
@@ -634,10 +570,6 @@ with tab_cmp:
   st.pyplot(fig)
   plt.close(fig)
 
-  st.markdown(
-      "**Confusion matrices (test set)** – rows are actual tier, columns are"
-      " predicted tier."
-  )
   cm_cols = st.columns(2)
   for col, (name, title) in zip(
       cm_cols, [(LR_NAME, "Logistic Regression"), (RF_NAME, "Random Forest")]
@@ -689,149 +621,150 @@ with tab_cmp:
           width="stretch",
       )
 
-# ----------------------------------------------------------------------------
-# Tab 3: anomalous values
-# ----------------------------------------------------------------------------
+# ============================================================================
+# [6] TAB 3: ANOMALOUS VALUES
+# ============================================================================
 with tab_anom:
-  st.subheader("Anomalous values & boundary cases")
-  st.markdown(
-      """
-      <div class="anomaly-box">
-          <strong>Why anomalous values matter:</strong> The training data uses standard 0–100 round scores.
-          Sentinel codes like <strong>-50</strong> (unattempted), <strong>0</strong> (zero/minimal contribution),
-          or values below <strong>0</strong> or above <strong>100</strong> fall outside normal assumptions and can
-          shift regression or tree splits unexpectedly.
-      </div>
-      """,
-      unsafe_allow_html=True,
-  )
+  try:
+    st.subheader("Anomalous values & boundary cases")
+    st.markdown(
+        """
+        <div class="tds-card">
+            <strong>Why anomalous values matter:</strong> Standard round scores sit on a 0–100 scale.
+            Values like <strong>-50</strong> (unattempted), <strong>0</strong> (zero/no contribution), or
+            numbers below <strong>0</strong> or above <strong>100</strong> sit outside normal assumptions.
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-  a1, a2 = st.columns(2)
-  anom_r1 = a1.number_input(
-      "Test Round 1 value",
-      min_value=-200.0,
-      max_value=200.0,
-      value=-50.0,
-      step=1.0,
-      key="anom_r1",
-  )
-  anom_r2 = a2.number_input(
-      "Test Round 2 value",
-      min_value=-200.0,
-      max_value=200.0,
-      value=0.0,
-      step=1.0,
-      key="anom_r2",
-  )
+    a1, a2 = st.columns(2)
+    anom_r1 = a1.number_input(
+        "Test Round 1 value", -200.0, 200.0, -50.0, 1.0, key="anom_r1"
+    )
+    anom_r2 = a2.number_input(
+        "Test Round 2 value", -200.0, 200.0, 0.0, 1.0, key="anom_r2"
+    )
+    st.info(
+        f"**Flag check:** Round 1 → {classify_anomaly(anom_r1)}  |  Round 2 →"
+        f" {classify_anomaly(anom_r2)}"
+    )
 
-  f1_status = classify_anomaly(anom_r1)
-  f2_status = classify_anomaly(anom_r2)
-  st.info(f"**Flag check:** Round 1 → {f1_status}  |  Round 2 → {f2_status}")
+    X_anom = pd.DataFrame({"round_1": [anom_r1], "round_2": [anom_r2]})
+    lr_reg = models["lr_reg"].predict(X_anom)[0]
+    rf_reg = models["rf_reg"].predict(X_anom)[0]
+    lr_clf = models["lr_clf"].predict(X_anom)[0]
+    rf_clf = models["rf_clf"].predict(X_anom)[0]
 
-  X_anom = pd.DataFrame({"round_1": [anom_r1], "round_2": [anom_r2]})
-  lr_anom_reg = models["lr_reg"].predict(X_anom)[0]
-  rf_anom_reg = models["rf_reg"].predict(X_anom)[0]
-  lr_anom_clf = models["lr_clf"].predict(X_anom)[0]
-  rf_anom_clf = models["rf_clf"].predict(X_anom)[0]
+    st.dataframe(
+        pd.DataFrame([
+            {
+                "Model": LR_NAME,
+                "Round 3": round(float(lr_reg[0]), 2),
+                "Round 4": round(float(lr_reg[1]), 2),
+                "Round 5": round(float(lr_reg[2]), 2),
+                "Final average": round(float(lr_reg[3]), 2),
+                "Tier (classifier)": lr_clf,
+                "Tier (from predicted avg)": tier_from_average(float(lr_reg[3])),
+            },
+            {
+                "Model": RF_NAME,
+                "Round 3": round(float(rf_reg[0]), 2),
+                "Round 4": round(float(rf_reg[1]), 2),
+                "Round 5": round(float(rf_reg[2]), 2),
+                "Final average": round(float(rf_reg[3]), 2),
+                "Tier (classifier)": rf_clf,
+                "Tier (from predicted avg)": tier_from_average(float(rf_reg[3])),
+            },
+        ]),
+        hide_index=True,
+        width="stretch",
+    )
 
-  anom_rows = [
-      {
-          "Model": LR_NAME,
-          "Round 3": round(float(lr_anom_reg[0]), 2),
-          "Round 4": round(float(lr_anom_reg[1]), 2),
-          "Round 5": round(float(lr_anom_reg[2]), 2),
-          "Final average": round(float(lr_anom_reg[3]), 2),
-          "Tier (classifier)": lr_anom_clf,
-          "Tier (from predicted avg)": tier_from_average(float(lr_anom_reg[3])),
-      },
-      {
-          "Model": RF_NAME,
-          "Round 3": round(float(rf_anom_reg[0]), 2),
-          "Round 4": round(float(rf_anom_reg[1]), 2),
-          "Round 5": round(float(rf_anom_reg[2]), 2),
-          "Final average": round(float(rf_anom_reg[3]), 2),
-          "Tier (classifier)": rf_anom_clf,
-          "Tier (from predicted avg)": tier_from_average(float(rf_anom_reg[3])),
-      },
-  ]
-  st.dataframe(pd.DataFrame(anom_rows), hide_index=True, width="stretch")
+    scenarios = pd.DataFrame({
+        "round_1": [-50.0, 0.0, 85.0, -10.0, 120.0],
+        "round_2": [0.0, -50.0, 0.0, 75.0, 95.0],
+    })
+    sc_lr = models["lr_reg"].predict(scenarios)
+    sc_rf = models["rf_reg"].predict(scenarios)
+    sc_table = pd.DataFrame({
+        "Scenario": [
+            "Unattempted R1 (-50), Zero R2 (0)",
+            "Zero R1 (0), Unattempted R2 (-50)",
+            "High R1 (85), Zero R2 (0)",
+            "Negative R1 (-10), Normal R2 (75)",
+            "Over-100 R1 (120), High R2 (95)",
+        ],
+        "R1 Flag": [classify_anomaly(v) for v in scenarios["round_1"]],
+        "R2 Flag": [classify_anomaly(v) for v in scenarios["round_2"]],
+        "LR Final Avg": np.round(sc_lr[:, 3], 2),
+        "RF Final Avg": np.round(sc_rf[:, 3], 2),
+    })
+    st.dataframe(sc_table, hide_index=True, width="stretch")
 
-  st.subheader("Common anomaly scenarios side by side")
-  scenarios = pd.DataFrame({
-      "round_1": [-50.0, 0.0, 85.0, -10.0, 120.0],
-      "round_2": [0.0, -50.0, 0.0, 75.0, 95.0],
-  })
-  sc_lr = models["lr_reg"].predict(scenarios)
-  sc_rf = models["rf_reg"].predict(scenarios)
-  sc_table = pd.DataFrame({
-      "Scenario": [
-          "Unattempted R1 (-50), Zero R2 (0)",
-          "Zero R1 (0), Unattempted R2 (-50)",
-          "High R1 (85), Zero R2 (0)",
-          "Negative R1 (-10), Normal R2 (75)",
-          "Over-100 R1 (120), High R2 (95)",
-      ],
-      "R1 Flag": [classify_anomaly(v) for v in scenarios["round_1"]],
-      "R2 Flag": [classify_anomaly(v) for v in scenarios["round_2"]],
-      "LR Final Avg": np.round(sc_lr[:, 3], 2),
-      "RF Final Avg": np.round(sc_rf[:, 3], 2),
-      "LR Tier": models["lr_clf"].predict(scenarios),
-      "RF Tier": models["rf_clf"].predict(scenarios),
-  })
-  st.dataframe(sc_table, hide_index=True, width="stretch")
+    fig, ax = new_fig(8.5, 3.6)
+    y_pos = np.arange(len(sc_table))
+    ax.barh(
+        y_pos - 0.18,
+        sc_table["LR Final Avg"],
+        height=0.35,
+        color=BLUE,
+        label=LR_NAME,
+    )
+    ax.barh(
+        y_pos + 0.18,
+        sc_table["RF Final Avg"],
+        height=0.35,
+        color=ORANGE,
+        label=RF_NAME,
+    )
+    ax.axvline(0, color=MUTED, linewidth=0.9)
+    ax.set_yticks(y_pos)
+    ax.set_yticklabels(sc_table["Scenario"])
+    ax.invert_yaxis()
+    ax.set_xlabel("Predicted Final Average")
+    ax.set_title(
+        "Model predictions across anomalous test inputs",
+        loc="left",
+        fontsize=11,
+        color=INK,
+    )
+    style_axes(ax, grid_axis="x")
+    ax.legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="lower right")
+    fig.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+  except Exception as err:
+    st.error(f"Could not render Anomalous Values tab: {err}")
 
-  fig, ax = new_fig(8.5, 3.6)
-  y_pos = np.arange(len(sc_table))
-  ax.barh(
-      y_pos - 0.18,
-      sc_table["LR Final Avg"],
-      height=0.35,
-      color=BLUE,
-      label=LR_NAME,
-  )
-  ax.barh(
-      y_pos + 0.18,
-      sc_table["RF Final Avg"],
-      height=0.35,
-      color=ORANGE,
-      label=RF_NAME,
-  )
-  ax.axvline(0, color=MUTED, linewidth=0.9)
-  ax.set_yticks(y_pos)
-  ax.set_yticklabels(sc_table["Scenario"])
-  ax.invert_yaxis()
-  ax.set_xlabel("Predicted Final Average")
-  ax.set_title("Model predictions across anomalous test inputs", loc="left", fontsize=11, color=INK)
-  style_axes(ax, grid_axis="x")
-  ax.legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="lower right")
-  fig.tight_layout()
-  st.pyplot(fig)
-  plt.close(fig)
-
-# ----------------------------------------------------------------------------
-# Tab 4: data + reliability
-# ----------------------------------------------------------------------------
+# ============================================================================
+# [7] TAB 4: ABOUT THE DATA
+# ============================================================================
 with tab_data:
-  st.subheader("Data, features and approach")
-  st.warning(
-      "**Only two real scores exist (Round 1 and Round 2), which is far too"
-      " little to train a reliable model.** Models are trained on a clearly"
-      " labelled **synthetic dataset**, so test metrics do **not** guarantee"
-      " real-world accuracy."
-  )
-  st.markdown(
-      f"""
-- **Data:** {len(data)} synthetic participants with five round scores on a 0–100 scale, generated with a fixed random seed for reproducibility. Final average is the mean across all five rounds.
-- **Features (inputs):** Round 1 and Round 2 only.
-- **Targets (outputs):** Round 3, Round 4, Round 5 and final average (regression), plus performance tier (classification: High ≥ 80, Average 60 to < 80, Low < 60).
-- **Train / test split:** 80% train and 20% test (`random_state=42`; stratified by tier for classification). Every metric is evaluated strictly on the held-out test split.
-- **Leakage guard:** Later rounds and final average are never passed as features, and test rows are excluded from training.
-- **Models:** Linear Regression and Random Forest Regressor (150 trees); Logistic Regression and Random Forest Classifier (150 trees).
-- **Limitations:** Synthetic relationships reflect modeling assumptions rather than real cohort dynamics, and sentinel/anomalous inputs (-50, 0, or out-of-range values) require manual verification.
-"""
-  )
-  with st.expander("Preview the synthetic dataset"):
-    st.dataframe(data.head(25), hide_index=True, width="stretch")
-    if "performance_category" in data.columns:
-      tier_summary = data["performance_category"].value_counts().to_dict()
-      st.caption(f"Tier counts: {tier_summary}")
+  try:
+    st.subheader("Data, features and approach")
+    st.warning(
+        "**Only two real scores exist (Round 1 and Round 2), which is far too"
+        " little to train a reliable model.** Models are trained on a clearly"
+        " labelled **synthetic dataset**, so test metrics do **not** guarantee"
+        " real-world accuracy."
+    )
+    st.markdown(
+        f"""
+        <div class="tds-card">
+            <p style="margin:0 0 8px 0;"><strong>Dataset:</strong> {len(data)} synthetic rows on a 0–100 scale with a fixed random seed for reproducibility.</p>
+            <p style="margin:0 0 8px 0;"><strong>Features &amp; Targets:</strong> Uses Round 1 and Round 2 to predict Rounds 3–5 and final average (regression), plus tier (classification: High ≥ 80, Average 60 to &lt; 80, Low &lt; 60).</p>
+            <p style="margin:0 0 8px 0;"><strong>Train / Test Split:</strong> 80% train / 20% test (<code>random_state=42</code>; stratified for classification) with no target leakage.</p>
+            <p style="margin:0;"><strong>Models:</strong> Linear Regression &amp; Random Forest Regressor (150 trees); Logistic Regression &amp; Random Forest Classifier (150 trees).</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    with st.expander("Preview the synthetic dataset"):
+      st.dataframe(data.head(25), hide_index=True, width="stretch")
+      if "performance_category" in data.columns:
+        st.caption(
+            f"Tier counts: {data['performance_category'].value_counts().to_dict()}"
+        )
+  except Exception as err:
+    st.error(f"Could not render About the Data tab: {err}")
