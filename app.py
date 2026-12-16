@@ -51,9 +51,9 @@ line-height:1.5;color:var(--ink);}
 .card.warn{border-left-color:var(--amber);}
 .big{font-size:2.5rem;font-weight:700;line-height:1.15;color:var(--ink);}
 .note{margin-top:6px;font-size:.82rem;color:var(--muted);}
-.gist{margin:6px 0 16px;padding:9px 14px;border-radius:0 10px 10px 0;font-size:.88rem;
+.summary{margin:6px 0 16px;padding:9px 14px;border-radius:0 10px 10px 0;font-size:.88rem;
 line-height:1.5;color:#E2EEFC;background:rgba(147,197,253,.09);border-left:3px solid var(--accent);}
-.gist b{margin-right:6px;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+.summary b{margin-right:6px;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
 color:var(--sky);}
 .sec{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:1.15rem;
 font-weight:600;color:var(--ink);}
@@ -88,8 +88,8 @@ def card(html, kind=""):
   st.markdown(f'<div class="card {kind}">{html}</div>', unsafe_allow_html=True)
 
 
-def gist(text):
-  st.markdown(f'<div class="gist"><b>Gist</b>{text}</div>', unsafe_allow_html=True)
+def summary(text):
+  st.markdown(f'<div class="summary"><b>Summary</b>{text}</div>', unsafe_allow_html=True)
 
 
 def tier_from_average(avg):
@@ -236,7 +236,7 @@ k[1].metric("Round 1", f"{ROUND_1:.0f}")
 k[2].metric("Round 2", f"{ROUND_2:.0f}")
 k[3].metric("Current average (R1 & R2)", f"{(ROUND_1 + ROUND_2) / 2:.1f}")
 tab_pred, tab_cmp, tab_what, tab_arb, tab_data = st.tabs(
-    ["Predictions", "Model Comparison", "What-If Simulator", "Arbitrary Values", "About the Data"])
+    ["Predictions", "Model Comparison", "Score Scenarios", "Custom Values", "About the Data"])
 
 # ===== [5] TAB 1: PREDICTIONS =====
 with tab_pred:
@@ -273,7 +273,7 @@ with tab_pred:
   style_axes(ax)
   legend(ax, "lower right")
   show(fig)
-  gist("Solid line = my real scores. Dashed lines = each model's forecast from Round 2 onward. "
+  summary("Solid line = my real scores. Dashed lines = each model's forecast from Round 2 onward. "
        "The star marks my own Round 3 pick.")
 
 # ===== [6] TAB 2: MODEL COMPARISON =====
@@ -311,7 +311,7 @@ with tab_cmp:
   with s2:
     st.markdown("**Per-target metrics**")
     st.dataframe(ev["per_target"].style.format("{:.3f}"), width="stretch")
-    gist("Points hugging the dashed diagonal mean predictions track the true final average.")
+    summary("Points hugging the dashed diagonal mean predictions track the true final average.")
 
   st.divider()
   heading("Classification models")
@@ -342,7 +342,7 @@ with tab_cmp:
         s.set_visible(False)
     axes[0].set_ylabel("Actual tier", color=MUTED)
     show(fig)
-  gist("Diagonal cells are correct tiers; off-diagonal cells are mix-ups, mostly between "
+  summary("Diagonal cells are correct tiers; off-diagonal cells are mix-ups, mostly between "
        "neighbouring tiers near the score cut-offs.")
   with st.expander("Per-tier precision / recall / F1"):
     fmt = {"precision": "{:.2f}", "recall": "{:.2f}", "f1-score": "{:.2f}", "support": "{:.0f}"}
@@ -350,9 +350,9 @@ with tab_cmp:
       col.markdown(f"**{title}**")
       col.dataframe(ev["reports"][name].style.format(fmt), width="stretch")
 
-# ===== [7] TAB 3: WHAT-IF SIMULATOR (plain arithmetic, not machine learning) =====
+# ===== [7] TAB 3: SCORE SCENARIOS (plain arithmetic, not machine learning) =====
 with tab_what:
-  heading("What-if simulator")
+  heading("Score scenarios")
   card("<b>Separate from the ML predictions.</b> No model is used here: your possible scores are "
        "averaged with my real Round 1 and Round 2, then the tier thresholds are applied.", "warn")
   cols = st.columns(3)
@@ -366,7 +366,7 @@ with tab_what:
   m[2].metric("R3–R5 average needed for High", f"{(400 - ROUND_1 - ROUND_2) / 3:.2f}")
 
   fig, ax = new_fig(9, 3.4)
-  labels = ["R1 (actual)", "R2 (actual)", "R3 (what-if)", "R4 (what-if)", "R5 (what-if)"]
+  labels = ["R1 (actual)", "R2 (actual)", "R3 (scenario)", "R4 (scenario)", "R5 (scenario)"]
   for b, v in zip(ax.bar(labels, scores, 0.55, color=[NEUTRAL, NEUTRAL, BLUE, BLUE, BLUE]), scores):
     label_bar(ax, b, f"{v:.0f}", 9)
   ax.axhline(sim_avg, color=INK, linestyle="--", linewidth=1.2)
@@ -375,9 +375,9 @@ with tab_what:
   style_axes(ax)
   show(fig)
 
-# ===== [8] TAB 4: ARBITRARY VALUES (try any Round 1 / Round 2 pair on the models) =====
+# ===== [8] TAB 4: CUSTOM VALUES (try any Round 1 / Round 2 pair on the models) =====
 with tab_arb:
-  heading("Arbitrary values explorer")
+  heading("Custom values explorer")
   card("Type <b>any</b> Round 1 and Round 2 scores to see how the trained models respond. They were "
        "trained on scores between 0 and 100, so values outside that range are extrapolations.")
   a = st.columns(2)
@@ -408,7 +408,7 @@ with tab_arb:
   style_axes(ax, "both", "How the predicted final average responds to Round 2")
   legend(ax, "lower right")
   show(fig)
-  gist("Each line is a model's predicted final average as Round 2 varies; the dotted line and dots "
+  summary("Each line is a model's predicted final average as Round 2 varies; the dotted line and dots "
        "mark your chosen value. Amber bands are outside the training range and the darker area is "
        "below the Average cut-off (60).")
 
