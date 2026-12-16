@@ -36,15 +36,21 @@ st.markdown("""
 --line:rgba(147,197,253,.22);--amber:#F5A524;}
 .stApp{background:#070B12;color:var(--ink);}
 .block-container{max-width:1140px;padding:4rem 1rem 2.5rem;}
-.hero{padding:18px 22px;border-radius:14px;border:1px solid var(--line);
+.hero{padding:26px 28px;border-radius:16px;border:1px solid var(--line);
 background:linear-gradient(135deg,#0D1524,#14243F);box-shadow:0 8px 24px rgba(0,0,0,.3);}
-.hero h1{margin:4px 0 0;padding:0;font-size:1.65rem;font-weight:650;color:var(--ink);}
-.hero p{margin:6px 0 0;font-size:.9rem;color:var(--muted);}
+.hero h1{margin:6px 0 0;padding:0;font-size:2.5rem;font-weight:800;line-height:1.12;
+letter-spacing:-.02em;background:linear-gradient(90deg,#FFFFFF,#93C5FD 55%,#3B9BFF);
+-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.hero p{margin:10px 0 0;font-size:1.02rem;color:var(--muted);}
+@media(max-width:640px){.hero h1{font-size:1.75rem;}.stats div{min-width:110px;}}
 .eyebrow,.lbl{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
 color:var(--sky);}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
-.pill{padding:3px 11px;border-radius:999px;font-size:.76rem;font-weight:600;color:#DBEAFE;
-background:rgba(147,197,253,.14);border:1px solid rgba(147,197,253,.3);}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;}
+.stats div{min-width:140px;padding:10px 18px;border-radius:12px;background:rgba(147,197,253,.10);
+border:1px solid rgba(147,197,253,.28);}
+.stats b{display:block;font-size:1.7rem;font-weight:800;line-height:1.1;color:#fff;}
+.stats span{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+color:var(--sky);}
 .card{padding:14px 18px;border-radius:12px;background:var(--card);margin-bottom:14px;
 border:1px solid var(--line);border-left:4px solid var(--accent);font-size:.92rem;
 line-height:1.5;color:var(--ink);}
@@ -216,11 +222,11 @@ def predict_table(r1, r2):
 
 
 # ===== [4] HEADER, KPI STRIP & TABS =====
-HERO = """<div class="hero"><div class="eyebrow">The Debugging Society · ML-Task-3</div>
-<h1>ML Score Prediction – Round 3</h1>
-<p>Predicts Rounds 3–5, the final five-round average and a performance tier from Round 1 and Round 2 scores.</p>
-<div class="pills"><span class="pill">2 real input rounds</span>
-<span class="pill">4 trained models</span><span class="pill">Synthetic training data</span></div></div>"""
+HERO = f"""<div class="hero"><div class="eyebrow">The Debugging Society · ML-Task-3</div>
+<h1>ML Score Prediction · Round 3</h1>
+<p>Two real scores in. A forecast for Rounds 3–5, your final average and your tier out.</p>
+<div class="stats"><div><b>2</b><span>Real input rounds</span></div><div><b>4</b><span>Trained models</span></div>
+<div><b>{len(data)}</b><span>Synthetic training rows</span></div><div><b>5</b><span>Interactive views</span></div></div></div>"""
 logos = [os.path.join(BASE_DIR, n) for n in ("logo.jpg", "logo.png", "banner.jpg", "banner.png")]
 logo_path = next((p for p in logos if os.path.exists(p)), None)
 if logo_path:
