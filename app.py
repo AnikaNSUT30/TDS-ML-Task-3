@@ -48,12 +48,12 @@ st.markdown(
     f"""
     <style>
         .stApp {{ background-color: {BG_DARK}; color: {INK_LIGHT}; }}
-        .block-container {{ padding-top: 1.5rem; padding-bottom: 2.5rem; max-width: 1140px; }}
+        .block-container {{ padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1140px; }}
         h1, h2, h3 {{ color: {INK_LIGHT} !important; font-weight: 600 !important; }}
         .tds-header {{
-            padding: 16px 20px; border-radius: 12px;
-            background: linear-gradient(135deg, {SURFACE} 0%, #101C32 100%);
-            border: 1px solid rgba(147, 197, 253, 0.28);
+            padding: 16px 20px; border-radius: 14px;
+            background: linear-gradient(125deg, {SURFACE} 0%, #111F38 100%);
+            border: 1px solid rgba(147, 197, 253, 0.30);
         }}
         .tds-eyebrow {{
             font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
@@ -63,60 +63,59 @@ st.markdown(
         .tds-subtitle {{ margin: 5px 0 0 0; font-size: 0.88rem; color: {MUTED}; }}
         .tds-pill-row {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }}
         .tds-pill {{
-            padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+            padding: 3px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
             color: #DBEAFE; background: rgba(147, 197, 253, 0.14);
-            border: 1px solid rgba(147, 197, 253, 0.30);
+            border: 1px solid rgba(147, 197, 253, 0.32);
         }}
         .tds-card {{
-            padding: 14px 18px; border-radius: 10px; background: {SURFACE};
+            padding: 14px 18px; border-radius: 12px; background: {SURFACE};
             border-left: 4px solid {SKY_ACTIVE};
-            border-top: 1px solid rgba(147, 197, 253, 0.16);
-            border-right: 1px solid rgba(147, 197, 253, 0.16);
-            border-bottom: 1px solid rgba(147, 197, 253, 0.16);
+            border-top: 1px solid rgba(147, 197, 253, 0.18);
+            border-right: 1px solid rgba(147, 197, 253, 0.18);
+            border-bottom: 1px solid rgba(147, 197, 253, 0.18);
             margin-bottom: 14px;
         }}
-        .gist-box {{
-            padding: 10px 14px; border-radius: 0 10px 10px 0;
+        .summary-box {{
+            padding: 12px 15px; border-radius: 12px;
             background: rgba(147, 197, 253, 0.10);
-            border-left: 3.5px solid {SKY_ACTIVE};
-            border-top: 1px dashed rgba(147, 197, 253, 0.22);
-            border-right: 1px dashed rgba(147, 197, 253, 0.22);
-            border-bottom: 1px dashed rgba(147, 197, 253, 0.22);
-            margin: 6px 0 16px 0; font-size: 0.9rem; line-height: 1.48; color: #E2EEFC;
+            border: 1px solid rgba(147, 197, 253, 0.28);
+            border-left: 4px solid {SKY_ACTIVE};
+            margin: 6px 0 14px 0; font-size: 0.9rem; line-height: 1.5; color: #E2EEFC;
         }}
-        .gist-tag {{
-            font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-            letter-spacing: 0.06em; color: {SKY_LIGHT};
-            background: rgba(147, 197, 253, 0.16);
-            padding: 1px 7px; border-radius: 999px; margin-right: 6px;
+        .summary-tag {{
+            display: inline-block; font-size: 0.7rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.06em; color: #EFF6FF;
+            background: rgba(96, 165, 250, 0.28); border: 1px solid rgba(147, 197, 253, 0.45);
+            padding: 1px 8px; border-radius: 999px; margin-right: 7px;
         }}
-        .canva-divider {{
-            height: 1px; border: none; margin: 1.3rem 0;
+        .soft-divider {{
+            height: 1px; border: none; margin: 1.25rem 0;
             background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.35), transparent);
         }}
         div[data-testid="stMetric"] {{
-            background-color: {SURFACE}; border: 1px solid rgba(147, 197, 253, 0.20);
-            border-radius: 10px; padding: 10px 14px;
+            background-color: {SURFACE}; border: 1px solid rgba(147, 197, 253, 0.22);
+            border-radius: 12px; padding: 10px 14px;
         }}
         div[data-testid="stMetric"] label {{ color: {MUTED} !important; font-size: 0.78rem !important; }}
         div[data-testid="stMetric"] [data-testid="stMetricValue"] {{ color: {INK_LIGHT} !important; font-size: 1.3rem !important; }}
         div[data-baseweb="tab-list"] {{
             justify-content: center !important; flex-wrap: wrap !important;
-            gap: 12px !important; margin: 8px 0 14px 0 !important; border-bottom: none !important;
+            gap: 12px !important; margin: 8px 0 16px 0 !important; border-bottom: none !important;
         }}
         button[data-baseweb="tab"] {{
-            font-size: 1.06rem !important; padding: 10px 20px !important; border-radius: 10px !important;
-            background-color: rgba(147, 197, 253, 0.08) !important;
-            border: 1px solid rgba(147, 197, 253, 0.22) !important;
+            font-size: 1.08rem !important; padding: 10px 22px !important; border-radius: 999px !important;
+            background-color: rgba(147, 197, 253, 0.09) !important;
+            border: 1px solid rgba(147, 197, 253, 0.25) !important;
             color: #C7DCFA !important; font-weight: 600 !important;
+            transition: all 0.16s ease !important;
         }}
         button[data-baseweb="tab"]:hover {{
-            background-color: rgba(147, 197, 253, 0.16) !important; color: #FFFFFF !important;
+            background-color: rgba(147, 197, 253, 0.18) !important; color: #FFFFFF !important;
         }}
         button[data-baseweb="tab"][aria-selected="true"] {{
-            background-color: rgba(147, 197, 253, 0.26) !important;
+            background-color: rgba(147, 197, 253, 0.28) !important;
             border: 1px solid {SKY_ACTIVE} !important; color: #EFF6FF !important;
-            box-shadow: 0 4px 14px rgba(96, 165, 250, 0.22) !important;
+            box-shadow: 0 4px 16px rgba(96, 165, 250, 0.24) !important;
         }}
         div[data-baseweb="tab-highlight"] {{ display: none !important; }}
     </style>
@@ -125,9 +124,9 @@ st.markdown(
 )
 
 
-def chart_gist(text: str):
+def chart_summary(text: str):
   st.markdown(
-      f'<div class="gist-box"><span class="gist-tag">Gist</span>{text}</div>',
+      f'<div class="summary-box"><span class="summary-tag">Summary</span>{text}</div>',
       unsafe_allow_html=True,
   )
 
@@ -144,16 +143,16 @@ def tier_from_average(avg: float) -> str:
   return "High" if avg >= 80 else ("Average" if avg >= 60 else "Low")
 
 
-def classify_anomaly(val: float) -> str:
+def classify_value(val: float) -> str:
   if val == -50:
     return "Unattempted (-50)"
   if val == 0:
     return "Zero / No Contribution (0)"
   if val < 0:
-    return f"Negative Out-of-Range ({val:g})"
+    return f"Negative / Below 0 ({val:g})"
   if val > 100:
-    return f"Above-100 Out-of-Range ({val:g})"
-  return "Normal (1–100)"
+    return f"Above 100 ({val:g})"
+  return "Standard 1–100"
 
 
 def style_axes(ax, grid_axis="y"):
@@ -162,7 +161,7 @@ def style_axes(ax, grid_axis="y"):
   ax.spines["left"].set_color(GRID)
   ax.spines["bottom"].set_color(GRID)
   ax.tick_params(colors=MUTED, labelsize=9)
-  ax.grid(axis=grid_axis, color=GRID, linewidth=0.8)
+  ax.grid(axis=grid_axis, color=GRID, linestyle=":", linewidth=0.85)
   ax.set_axisbelow(True)
   ax.xaxis.label.set_color(MUTED)
   ax.yaxis.label.set_color(MUTED)
@@ -312,15 +311,15 @@ h_main.markdown(
         <h1 class="tds-title">ML Score Prediction – Round 3</h1>
         <p class="tds-subtitle">Predicts Rounds 3–5, final five-round average and performance tier from Round 1 and Round 2 scores.</p>
         <div class="tds-pill-row">
-            <span class="tds-pill">2 Real Input Rounds</span>
-            <span class="tds-pill">4 Trained Models</span>
-            <span class="tds-pill">Edge-Case Tested</span>
+            <span class="tds-pill">2 Known Rounds</span>
+            <span class="tds-pill">4 Pre-Trained Models</span>
+            <span class="tds-pill">Arbitrary Input Checks</span>
         </div>
     </div>
     """,
     unsafe_allow_html=True,
 )
-st.markdown('<hr class="canva-divider">', unsafe_allow_html=True)
+st.markdown('<hr class="soft-divider">', unsafe_allow_html=True)
 
 c1, c2, c3, c4 = st.columns(4)
 c1.metric("Name", STUDENT_NAME)
@@ -328,10 +327,10 @@ c2.metric("Round 1", f"{ROUND_1:.0f}")
 c3.metric("Round 2", f"{ROUND_2:.0f}")
 c4.metric("Current average (R1 & R2)", f"{(ROUND_1 + ROUND_2) / 2:.1f}")
 
-tab_pred, tab_cmp, tab_anom, tab_data = st.tabs([
+tab_pred, tab_cmp, tab_arb, tab_data = st.tabs([
     "My ML Predictions",
     "Model Comparison",
-    "Anomalous Values",
+    "Arbitrary Values",
     "About the Data",
 ])
 
@@ -352,72 +351,73 @@ with tab_pred:
   st.dataframe(my_df, hide_index=True, width="stretch")
 
   st.subheader("Score trend")
-  fig, ax = new_fig(8.5, 4.0)
-  ax.axhline(80, color=GRID, linestyle="--", linewidth=1)
-  ax.axhline(60, color=GRID, linestyle="--", linewidth=1)
-  ax.text(0.4, 80.8, "High ≥ 80", color=MUTED, fontsize=8)
-  ax.text(0.4, 60.8, "Average ≥ 60", color=MUTED, fontsize=8)
-  ax.plot(
-      [1, 2],
-      [ROUND_1, ROUND_2],
-      color=INK,
-      linewidth=2,
-      marker="o",
-      markersize=8,
-      markeredgecolor=SURFACE,
-      markeredgewidth=1.5,
-      label="Actual (R1, R2)",
-      zorder=4,
-  )
-  for name, row_s, mk in [
-      (LR_NAME, lr_vals, "s"),
-      (RF_NAME, rf_vals, "^"),
-  ]:
-    ys = [
-        ROUND_2,
-        row_s["Round 3"],
-        row_s["Round 4"],
-        row_s["Round 5"],
-    ]
+  left_t, right_t = st.columns([2.15, 1])
+  with left_t:
+    fig, ax = new_fig(7.6, 3.9)
+    ax.axhline(80, color=GRID, linestyle="--", linewidth=1)
+    ax.axhline(60, color=GRID, linestyle="--", linewidth=1)
+    ax.text(0.4, 80.8, "High ≥ 80", color=MUTED, fontsize=8)
+    ax.text(0.4, 60.8, "Average ≥ 60", color=MUTED, fontsize=8)
     ax.plot(
-        [2, 3, 4, 5],
-        ys,
-        color=MODEL_COLORS[name],
+        [1, 2],
+        [ROUND_1, ROUND_2],
+        color=INK,
         linewidth=2,
-        linestyle="--",
-        marker=mk,
+        marker="o",
         markersize=8,
-        markeredgecolor=SURFACE,
-        markeredgewidth=1.5,
-        label=f"{name} (predicted)",
-        zorder=3,
+        markerfacecolor=BG_DARK,
+        markeredgewidth=2,
+        label="Actual (R1, R2)",
+        zorder=4,
     )
-  ax.scatter(
-      [3],
-      [MY_ROUND_3_PREDICTION],
-      marker="*",
-      s=260,
-      facecolor="none",
-      edgecolor=INK,
-      linewidth=1.4,
-      zorder=5,
-      label="My R3 prediction",
-  )
-  ax.set_xticks([1, 2, 3, 4, 5])
-  ax.set_xticklabels(["Round 1", "Round 2", "Round 3", "Round 4", "Round 5"])
-  ax.set_xlim(0.35, 5.3)
-  ax.set_ylim(40, 105)
-  ax.set_ylabel("Score")
-  style_axes(ax)
-  ax.legend(loc="lower right", frameon=False, fontsize=8.5, labelcolor=INK)
-  fig.tight_layout()
-  st.pyplot(fig)
-  plt.close(fig)
-  chart_gist(
-      "Going from 50 in Round 1 to 100 in Round 2 pulls predictions into a"
-      " solid upper-middle zone, with my Round 3 pick sitting right alongside"
-      " the model estimates."
-  )
+    for name, row_s, mk in [
+        (LR_NAME, lr_vals, "s"),
+        (RF_NAME, rf_vals, "^"),
+    ]:
+      ys = [ROUND_2, row_s["Round 3"], row_s["Round 4"], row_s["Round 5"]]
+      ax.plot(
+          [2, 3, 4, 5],
+          ys,
+          color=MODEL_COLORS[name],
+          linewidth=2,
+          linestyle="--",
+          marker=mk,
+          markersize=8,
+          markeredgecolor=SURFACE,
+          markeredgewidth=1.5,
+          label=f"{name} (predicted)",
+          zorder=3,
+      )
+    ax.scatter(
+        [3],
+        [MY_ROUND_3_PREDICTION],
+        marker="*",
+        s=260,
+        facecolor="none",
+        edgecolor=INK,
+        linewidth=1.4,
+        zorder=5,
+        label="My R3 prediction",
+    )
+    ax.set_xticks([1, 2, 3, 4, 5])
+    ax.set_xticklabels(["Round 1", "Round 2", "Round 3", "Round 4", "Round 5"])
+    ax.set_xlim(0.35, 5.3)
+    ax.set_ylim(40, 105)
+    ax.set_ylabel("Score")
+    style_axes(ax)
+    ax.legend(loc="lower right", frameon=False, fontsize=8.5, labelcolor=INK)
+    fig.tight_layout()
+    st.pyplot(fig)
+    plt.close(fig)
+  with right_t:
+    chart_summary(
+        "Moving from 50 to 100 lifts both model paths into a steady"
+        " upper-middle band, while my Round 3 prediction sits right near them."
+    )
+    st.metric(
+        "Model R3 gap (RF vs LR)",
+        f"{abs(float(rf_vals['Round 3']) - float(lr_vals['Round 3'])):.2f}",
+    )
 
 # ============================================================================
 # [5] TAB 2: MODEL COMPARISON
@@ -474,8 +474,8 @@ with tab_cmp:
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
-    chart_gist(
-        "Smaller bars mean tighter average errors on the synthetic test set."
+    chart_summary(
+        "Lower bars show smaller average errors across the synthetic test rows."
     )
   with g2:
     fig, ax = new_fig(5.2, 3.7)
@@ -498,273 +498,24 @@ with tab_cmp:
     fig.tight_layout()
     st.pyplot(fig)
     plt.close(fig)
-    chart_gist(
-        "Higher R² shows how much of the synthetic score pattern each model"
-        " captures."
+    chart_summary(
+        "Higher R² means more variance captured on synthetic data, though real"
+        " rounds may behave differently."
     )
 
-  fig, ax = new_fig(9, 4.2)
-  lo = min(
-      ev["actual_final"].min(), *(v.min() for v in ev["pred_final"].values())
-  )
-  hi = max(
-      ev["actual_final"].max(), *(v.max() for v in ev["pred_final"].values())
-  )
-  ax.plot(
-      [lo, hi],
-      [lo, hi],
-      color=MUTED,
-      linestyle="--",
-      linewidth=1.2,
-      label="Perfect prediction (y = x)",
-  )
-  for name, mk in ((LR_NAME, "o"), (RF_NAME, "^")):
-    ax.scatter(
-        ev["actual_final"],
-        ev["pred_final"][name],
-        s=34,
-        alpha=0.75,
-        marker=mk,
-        color=MODEL_COLORS[name],
-        edgecolor=SURFACE,
-        linewidth=0.5,
-        label=name,
+  sc_col, sum_col = st.columns([2.15, 1])
+  with sc_col:
+    fig, ax = new_fig(7.6, 3.9)
+    lo = min(
+        ev["actual_final"].min(), *(v.min() for v in ev["pred_final"].values())
     )
-  ax.set_xlabel("Actual final average (test set)")
-  ax.set_ylabel("Predicted final average")
-  ax.set_title(
-      "Actual vs predicted final average", loc="left", fontsize=11, color=INK
-  )
-  style_axes(ax, grid_axis="both")
-  ax.legend(frameon=False, fontsize=8.5, labelcolor=INK)
-  fig.tight_layout()
-  st.pyplot(fig)
-  plt.close(fig)
-  chart_gist(
-      "Points near the diagonal line track actual test averages well; wider"
-      " scatter shows where guesses drift."
-  )
-
-  with st.expander("Per-target regression metrics (MAE and R²)"):
-    st.dataframe(
-        pd.concat(ev["per_target"], axis=1).style.format("{:.3f}"),
-        width="stretch",
+    hi = max(
+        ev["actual_final"].max(), *(v.max() for v in ev["pred_final"].values())
     )
-
-  st.markdown('<hr class="canva-divider">', unsafe_allow_html=True)
-  st.subheader("Classification models")
-  clf = ev["clf_table"]
-  st.dataframe(highlight(clf.style.format("{:.3f}"), "max"), width="stretch")
-
-  fig, ax = new_fig(8.5, 3.7)
-  metrics, xs, w = list(clf.columns), np.arange(len(clf.columns)), 0.36
-  for i, name in enumerate((LR_NAME, RF_NAME)):
-    vals = [clf.loc[name, k] for k in metrics]
-    bars = ax.bar(
-        xs + (i - 0.5) * (w + 0.03),
-        vals,
-        w,
-        color=MODEL_COLORS[name],
-        label=("Logistic Regression" if i == 0 else RF_NAME),
-    )
-    for b, v in zip(bars, vals):
-      ax.text(
-          b.get_x() + b.get_width() / 2,
-          v + 0.012,
-          f"{v:.2f}",
-          ha="center",
-          fontsize=8.5,
-          color=INK,
-      )
-  ax.set_xticks(xs)
-  ax.set_xticklabels(metrics)
-  ax.set_ylim(0, 1.05)
-  ax.set_title(
-      "Classification metrics (higher is better)", loc="left", fontsize=11, color=INK
-  )
-  style_axes(ax)
-  ax.legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="upper right")
-  fig.tight_layout()
-  st.pyplot(fig)
-  plt.close(fig)
-  chart_gist(
-      "Strong scores across accuracy, precision, recall, and F1 on the"
-      " synthetic test split."
-  )
-
-  cm_cols = st.columns(2)
-  for col, (name, title) in zip(
-      cm_cols, [(LR_NAME, "Logistic Regression"), (RF_NAME, "Random Forest")]
-  ):
-    with col:
-      cm = ev["cms"][name]
-      fig, ax = new_fig(4.6, 4.0)
-      ax.imshow(cm, cmap="Blues", vmin=0, vmax=max(int(cm.max()), 1))
-      ax.set_xticks(range(3))
-      ax.set_yticks(range(3))
-      ax.set_xticklabels(TIERS)
-      ax.set_yticklabels(TIERS)
-      for i in range(3):
-        for j in range(3):
-          ax.text(
-              j,
-              i,
-              int(cm[i, j]),
-              ha="center",
-              va="center",
-              fontsize=12,
-              color="white" if cm[i, j] > cm.max() * 0.55 else "#111827",
-          )
-      ax.set_xlabel("Predicted tier")
-      ax.set_ylabel("Actual tier")
-      ax.set_title(title, loc="left", fontsize=11, color=INK)
-      ax.tick_params(colors=MUTED, labelsize=9)
-      for s in ax.spines.values():
-        s.set_visible(False)
-      ax.xaxis.label.set_color(MUTED)
-      ax.yaxis.label.set_color(MUTED)
-      fig.tight_layout()
-      st.pyplot(fig)
-      plt.close(fig)
-  chart_gist(
-      "Diagonal cells are correct tier matches; small off-diagonal counts"
-      " sit near tier cutoffs."
-  )
-
-  with st.expander("Per-tier precision / recall / F1"):
-    rc = st.columns(2)
-    for col, (name, title) in zip(
-        rc, [(LR_NAME, "Logistic Regression"), (RF_NAME, "Random Forest")]
-    ):
-      col.markdown(f"**{title}**")
-      col.dataframe(
-          ev["reports"][name].style.format({
-              "precision": "{:.2f}",
-              "recall": "{:.2f}",
-              "f1-score": "{:.2f}",
-              "support": "{:.0f}",
-          }),
-          width="stretch",
-      )
-
-# ============================================================================
-# [6] TAB 3: ANOMALOUS VALUES
-# ============================================================================
-with tab_anom:
-  try:
-    st.subheader("Anomalous values & boundary cases")
-    st.markdown(
-        """
-        <div class="tds-card">
-            <strong>Why anomalous values matter:</strong> Normal scores sit on a 0–100 scale.
-            Values like <strong>-50</strong> (unattempted), <strong>0</strong> (zero/no contribution), or
-            values below <strong>0</strong> or above <strong>100</strong> test how models handle out-of-range inputs.
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-    a1, a2 = st.columns(2)
-    anom_r1 = a1.number_input(
-        "Test Round 1 value", -200.0, 200.0, -50.0, 1.0, key="anom_r1"
-    )
-    anom_r2 = a2.number_input(
-        "Test Round 2 value", -200.0, 200.0, 0.0, 1.0, key="anom_r2"
-    )
-    st.info(
-        f"**Flag check:** Round 1 → {classify_anomaly(anom_r1)}  |  Round 2 →"
-        f" {classify_anomaly(anom_r2)}"
-    )
-    st.dataframe(
-        pred_rows(anom_r1, anom_r2, models), hide_index=True, width="stretch"
-    )
-
-    scenarios = pd.DataFrame({
-        "round_1": [-50.0, 0.0, 85.0, -10.0, 120.0],
-        "round_2": [0.0, -50.0, 0.0, 75.0, 95.0],
-    })
-    sc_table = pd.DataFrame({
-        "Scenario": [
-            "Unattempted R1 (-50), Zero R2 (0)",
-            "Zero R1 (0), Unattempted R2 (-50)",
-            "High R1 (85), Zero R2 (0)",
-            "Negative R1 (-10), Normal R2 (75)",
-            "Over-100 R1 (120), High R2 (95)",
-        ],
-        "R1 Flag": [classify_anomaly(v) for v in scenarios["round_1"]],
-        "R2 Flag": [classify_anomaly(v) for v in scenarios["round_2"]],
-        "LR Final Avg": np.round(models["lr_reg"].predict(scenarios)[:, 3], 2),
-        "RF Final Avg": np.round(models["rf_reg"].predict(scenarios)[:, 3], 2),
-    })
-    st.dataframe(sc_table, hide_index=True, width="stretch")
-
-    fig, ax = new_fig(8.5, 3.6)
-    y_pos = np.arange(len(sc_table))
-    ax.barh(
-        y_pos - 0.18,
-        sc_table["LR Final Avg"],
-        height=0.35,
-        color=BLUE,
-        label=LR_NAME,
-    )
-    ax.barh(
-        y_pos + 0.18,
-        sc_table["RF Final Avg"],
-        height=0.35,
-        color=ORANGE,
-        label=RF_NAME,
-    )
-    ax.axvline(0, color=MUTED, linewidth=0.9)
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels(sc_table["Scenario"])
-    ax.invert_yaxis()
-    ax.set_xlabel("Predicted Final Average")
-    ax.set_title(
-        "Model predictions across anomalous test inputs",
-        loc="left",
-        fontsize=11,
-        color=INK,
-    )
-    style_axes(ax, grid_axis="x")
-    ax.legend(frameon=False, fontsize=8.5, labelcolor=INK, loc="lower right")
-    fig.tight_layout()
-    st.pyplot(fig)
-    plt.close(fig)
-    chart_gist(
-        "Random Forest stays bounded to its training range while Linear"
-        " Regression extrapolates linearly on extreme inputs."
-    )
-  except Exception as err:
-    st.error(f"Could not render Anomalous Values tab: {err}")
-
-# ============================================================================
-# [7] TAB 4: ABOUT THE DATA
-# ============================================================================
-with tab_data:
-  try:
-    st.subheader("Data, features and approach")
-    st.warning(
-        "**Only two real scores exist (Round 1 and Round 2), which is far too"
-        " little to train a reliable model.** Models are trained on a"
-        " **synthetic dataset**, so test metrics do **not** guarantee"
-        " real-world accuracy."
-    )
-    st.markdown(
-        f"""
-        <div class="tds-card">
-            <p style="margin:0 0 8px 0;"><strong>Dataset:</strong> {len(data)} synthetic rows on a 0–100 scale with a fixed random seed.</p>
-            <p style="margin:0 0 8px 0;"><strong>Features &amp; Targets:</strong> Uses Round 1 and Round 2 to predict Rounds 3–5 and final average (regression), plus tier (classification: High ≥ 80, Average 60 to &lt; 80, Low &lt; 60).</p>
-            <p style="margin:0 0 8px 0;"><strong>Split:</strong> 80% train / 20% test (<code>random_state=42</code>; stratified for classification), no target leakage.</p>
-            <p style="margin:0;"><strong>Models:</strong> Linear Regression, Random Forest Regressor (150 trees), Logistic Regression, and Random Forest Classifier (150 trees).</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    with st.expander("Preview the synthetic dataset"):
-      st.dataframe(data.head(25), hide_index=True, width="stretch")
-      if "performance_category" in data.columns:
-        st.caption(
-            f"Tier counts: {data['performance_category'].value_counts().to_dict()}"
-        )
-  except Exception as err:
-    st.error(f"Could not render About the Data tab: {err}")
+    ax.plot(
+        [lo, hi],
+        [lo, hi],
+        color=MUTED,
+        linestyle="--",
+        linewidth=1.2,
+        label="Perfect prediction
