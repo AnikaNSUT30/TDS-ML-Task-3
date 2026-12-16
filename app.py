@@ -48,27 +48,145 @@ st.set_page_config(
 st.markdown(
     f"""
     <style>
-    .stApp {{ background-color: {BG_DARK}; color: {INK_LIGHT}; }}
-    .block-container {{ padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1140px; }}
-    h1, h2, h3 {{ color: {INK_LIGHT} !important; font-weight: 600 !important; }}
-    .tds-header {{ padding: 16px 20px; border-radius: 14px; background: linear-gradient(125deg, {SURFACE} 0%, #111F38 100%); border: 1px solid rgba(147, 197, 253, 0.30); }}
-    .tds-eyebrow {{ font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: {SKY_LIGHT}; margin-bottom: 4px; }}
-    .tds-title {{ margin: 0; font-size: 1.5rem; color: {INK_LIGHT}; }}
-    .tds-subtitle {{ margin: 5px 0 0 0; font-size: 0.88rem; color: {MUTED}; }}
-    .tds-pill-row {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }}
-    .tds-pill {{ padding: 3px 11px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; color: #DBEAFE; background: rgba(147, 197, 253, 0.14); border: 1px solid rgba(147, 197, 253, 0.32); }}
-    .tds-card {{ padding: 14px 18px; border-radius: 12px; background: {SURFACE}; border-left: 4px solid {SKY_ACTIVE}; border: 1px solid rgba(147, 197, 253, 0.18); margin-bottom: 14px; }}
-    .summary-box {{ padding: 11px 15px; border-radius: 12px; background: rgba(147, 197, 253, 0.10); border: 1px solid rgba(147, 197, 253, 0.28); border-left: 4px solid {SKY_ACTIVE}; margin: 6px 0 14px 0; font-size: 0.9rem; line-height: 1.5; color: #E2EEFC; }}
-    .summary-tag {{ font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #EFF6FF; background: rgba(96, 165, 250, 0.28); border: 1px solid rgba(147, 197, 253, 0.45); padding: 1px 8px; border-radius: 999px; margin-right: 7px; }}
-    .soft-divider {{ height: 1px; border: none; margin: 1.25rem 0; background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.35), transparent); }}
-    div[data-testid="stMetric"] {{ background-color: {SURFACE}; border: 1px solid rgba(147, 197, 253, 0.22); border-radius: 12px; padding: 10px 14px; }}
-    div[data-testid="stMetric"] label {{ color: {MUTED} !important; font-size: 0.78rem !important; }}
-    div[data-testid="stMetric"] [data-testid="stMetricValue"] {{ color: {INK_LIGHT} !important; font-size: 1.3rem !important; }}
-    div[data-baseweb="tab-list"] {{ justify-content: center !important; flex-wrap: wrap !important; gap: 12px !important; margin: 8px 0 16px 0 !important; border-bottom: none !important; }}
-    button[data-baseweb="tab"] {{ font-size: 1.08rem !important; padding: 10px 22px !important; border-radius: 999px !important; background-color: rgba(147, 197, 253, 0.09) !important; border: 1px solid rgba(147, 197, 253, 0.25) !important; color: #C7DCFA !important; font-weight: 600 !important; }}
-    button[data-baseweb="tab"]:hover {{ background-color: rgba(147, 197, 253, 0.18) !important; color: #FFFFFF !important; }}
-    button[data-baseweb="tab"][aria-selected="true"] {{ background-color: rgba(147, 197, 253, 0.28) !important; border: 1px solid {SKY_ACTIVE} !important; color: #EFF6FF !important; box-shadow: 0 4px 16px rgba(96, 165, 250, 0.24) !important; }}
-    div[data-baseweb="tab-highlight"] {{ display: none !important; }}
+    .stApp {{
+        background-color: {BG_DARK};
+        color: {INK_LIGHT};
+    }}
+    .block-container {{
+        padding-top: 1.4rem;
+        padding-bottom: 2.5rem;
+        max-width: 1140px;
+    }}
+    h1, h2, h3 {{
+        color: {INK_LIGHT} !important;
+        font-weight: 600 !important;
+    }}
+    .tds-header {{
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: linear-gradient(125deg, {SURFACE} 0%, #111F38 100%);
+        border: 1px solid rgba(147, 197, 253, 0.30);
+    }}
+    .tds-eyebrow {{
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: {SKY_LIGHT};
+        margin-bottom: 4px;
+    }}
+    .tds-title {{
+        margin: 0;
+        font-size: 1.5rem;
+        color: {INK_LIGHT};
+    }}
+    .tds-subtitle {{
+        margin: 5px 0 0 0;
+        font-size: 0.88rem;
+        color: {MUTED};
+    }}
+    .tds-pill-row {{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }}
+    .tds-pill {{
+        padding: 3px 11px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #DBEAFE;
+        background: rgba(147, 197, 253, 0.14);
+        border: 1px solid rgba(147, 197, 253, 0.32);
+    }}
+    .tds-card {{
+        padding: 14px 18px;
+        border-radius: 12px;
+        background: {SURFACE};
+        border-left: 4px solid {SKY_ACTIVE};
+        border-top: 1px solid rgba(147, 197, 253, 0.18);
+        border-right: 1px solid rgba(147, 197, 253, 0.18);
+        border-bottom: 1px solid rgba(147, 197, 253, 0.18);
+        margin-bottom: 14px;
+    }}
+    .summary-box {{
+        padding: 11px 15px;
+        border-radius: 12px;
+        background: rgba(147, 197, 253, 0.10);
+        border: 1px solid rgba(147, 197, 253, 0.28);
+        border-left: 4px solid {SKY_ACTIVE};
+        margin: 6px 0 14px 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #E2EEFC;
+    }}
+    .summary-tag {{
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #EFF6FF;
+        background: rgba(96, 165, 250, 0.28);
+        border: 1px solid rgba(147, 197, 253, 0.45);
+        padding: 1px 8px;
+        border-radius: 999px;
+        margin-right: 7px;
+    }}
+    .soft-divider {{
+        height: 1px;
+        border: none;
+        margin: 1.25rem 0;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(147, 197, 253, 0.35),
+            transparent
+        );
+    }}
+    div[data-testid="stMetric"] {{
+        background-color: {SURFACE};
+        border: 1px solid rgba(147, 197, 253, 0.22);
+        border-radius: 12px;
+        padding: 10px 14px;
+    }}
+    div[data-testid="stMetric"] label {{
+        color: {MUTED} !important;
+        font-size: 0.78rem !important;
+    }}
+    div[data-testid="stMetric"] [data-testid="stMetricValue"] {{
+        color: {INK_LIGHT} !important;
+        font-size: 1.3rem !important;
+    }}
+    div[data-baseweb="tab-list"] {{
+        justify-content: center !important;
+        flex-wrap: wrap !important;
+        gap: 12px !important;
+        margin: 8px 0 16px 0 !important;
+        border-bottom: none !important;
+    }}
+    button[data-baseweb="tab"] {{
+        font-size: 1.08rem !important;
+        padding: 10px 22px !important;
+        border-radius: 999px !important;
+        background-color: rgba(147, 197, 253, 0.09) !important;
+        border: 1px solid rgba(147, 197, 253, 0.25) !important;
+        color: #C7DCFA !important;
+        font-weight: 600 !important;
+    }}
+    button[data-baseweb="tab"]:hover {{
+        background-color: rgba(147, 197, 253, 0.18) !important;
+        color: #FFFFFF !important;
+    }}
+    button[data-baseweb="tab"][aria-selected="true"] {{
+        background-color: rgba(147, 197, 253, 0.28) !important;
+        border: 1px solid {SKY_ACTIVE} !important;
+        color: #EFF6FF !important;
+        box-shadow: 0 4px 16px rgba(96, 165, 250, 0.24) !important;
+    }}
+    div[data-baseweb="tab-highlight"] {{
+        display: none !important;
+    }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -197,14 +315,25 @@ def evaluate():
         )
 
     yc = df["performance_category"]
-    _, xc_te, _, yc_te = train_test_split(x_all, yc, test_size=0.2, random_state=42, stratify=yc)
+    _, xc_te, _, yc_te = train_test_split(
+        x_all, yc, test_size=0.2, random_state=42, stratify=yc
+    )
     clf_rows, cms, reports = {}, {}, {}
     for name, model in [(LR_NAME, m["lr_clf"]), (RF_NAME, m["rf_clf"])]:
         p = model.predict(xc_te)
-        prec, rec, f1, _ = precision_recall_fscore_support(yc_te, p, average="weighted", zero_division=0)
-        clf_rows[name] = {"Accuracy": accuracy_score(yc_te, p), "Precision": prec, "Recall": rec, "F1-score": f1}
+        prec, rec, f1, _ = precision_recall_fscore_support(
+            yc_te, p, average="weighted", zero_division=0
+        )
+        clf_rows[name] = {
+            "Accuracy": accuracy_score(yc_te, p),
+            "Precision": prec,
+            "Recall": rec,
+            "F1-score": f1,
+        }
         cms[name] = confusion_matrix(yc_te, p, labels=TIERS)
-        rep = classification_report(yc_te, p, labels=TIERS, output_dict=True, zero_division=0)
+        rep = classification_report(
+            yc_te, p, labels=TIERS, output_dict=True, zero_division=0
+        )
         reports[name] = pd.DataFrame(rep).T.loc[TIERS + ["macro avg", "weighted avg"]]
 
     return {
@@ -223,7 +352,10 @@ def evaluate():
 try:
     models, data, ev = load_models(), load_data(), evaluate()
 except FileNotFoundError as exc:
-    st.error(f"Missing file: {exc}. Keep app.py, the four .joblib files and synthetic_scores.csv in the same folder.")
+    st.error(
+        f"Missing file: {exc}. Keep app.py, the four .joblib files and "
+        "synthetic_scores.csv in the same folder."
+    )
     st.stop()
 
 my_df = pred_rows(ROUND_1, ROUND_2, models)
@@ -262,7 +394,11 @@ with tab_pred:
     st.subheader("My Round 3 prediction")
     p1, p2 = st.columns([1, 2.4])
     p1.metric("My predicted Round 3 score", f"{MY_ROUND_3_PREDICTION:.2f}")
-    p2.info("This is **my own submitted prediction** for Round 3. The model outputs below are generated live from the pre-trained models on synthetic data for comparison.")
+    p2.info(
+        "This is **my own submitted prediction** for Round 3. The model outputs "
+        "below are generated live from the pre-trained models on synthetic "
+        "data for comparison."
+    )
 
     st.subheader("ML-predicted scores, final average and tier")
     st.dataframe(my_df, hide_index=True, width="stretch")
@@ -276,20 +412,41 @@ with tab_pred:
         ax.text(0.4, 80.8, "High >= 80", color=MUTED, fontsize=8)
         ax.text(0.4, 60.8, "Average >= 60", color=MUTED, fontsize=8)
         ax.plot(
-            [1, 2], [ROUND_1, ROUND_2], color=INK, linewidth=2,
-            marker="o", markersize=8, markerfacecolor=BG_DARK, markeredgewidth=2,
-            label="Actual (R1, R2)", zorder=4,
+            [1, 2],
+            [ROUND_1, ROUND_2],
+            color=INK,
+            linewidth=2,
+            marker="o",
+            markersize=8,
+            markerfacecolor=BG_DARK,
+            markeredgewidth=2,
+            label="Actual (R1, R2)",
+            zorder=4,
         )
         for name, row_s, mk in [(LR_NAME, lr_vals, "s"), (RF_NAME, rf_vals, "^")]:
             ys = [ROUND_2, row_s["Round 3"], row_s["Round 4"], row_s["Round 5"]]
             ax.plot(
-                [2, 3, 4, 5], ys, color=MODEL_COLORS[name], linewidth=2, linestyle="--",
-                marker=mk, markersize=8, markeredgecolor=SURFACE, markeredgewidth=1.5,
-                label=f"{name} (predicted)", zorder=3,
+                [2, 3, 4, 5],
+                ys,
+                color=MODEL_COLORS[name],
+                linewidth=2,
+                linestyle="--",
+                marker=mk,
+                markersize=8,
+                markeredgecolor=SURFACE,
+                markeredgewidth=1.5,
+                label=f"{name} (predicted)",
+                zorder=3,
             )
         ax.scatter(
-            [3], [MY_ROUND_3_PREDICTION], marker="*", s=260,
-            facecolor="none", edgecolor=INK, linewidth=1.4, zorder=5,
+            [3],
+            [MY_ROUND_3_PREDICTION],
+            marker="*",
+            s=260,
+            facecolor="none",
+            edgecolor=INK,
+            linewidth=1.4,
+            zorder=5,
             label="My R3 prediction",
         )
         ax.set_xticks([1, 2, 3, 4, 5])
@@ -301,3 +458,35 @@ with tab_pred:
         ax.legend(loc="lower right", frameon=False, fontsize=8.5, labelcolor=INK)
         fig.tight_layout()
         st.pyplot(fig)
+        plt.close(fig)
+    with right_t:
+        chart_summary(
+            "Moving from 50 to 100 lifts both model paths into a steady "
+            "upper-middle band, while my Round 3 prediction sits right near them."
+        )
+        r3_gap = abs(float(rf_vals["Round 3"]) - float(lr_vals["Round 3"]))
+        st.metric("Model R3 gap (RF vs LR)", f"{r3_gap:.2f}")
+
+with tab_cmp:
+    st.caption(
+        f"Held-out test set: {ev['n_test']} synthetic rows (trained on "
+        f"{ev['n_train']}). Reflects synthetic fit only, not real-world "
+        "accuracy."
+    )
+    st.subheader("Regression models")
+    reg = ev["reg_table"]
+    styled_reg = highlight(
+        highlight(reg.style.format("{:.3f}"), "min", subset=["MAE", "MSE", "RMSE"]),
+        "max",
+        subset=["R2"],
+    )
+    st.dataframe(styled_reg, width="stretch")
+
+    g1, g2 = st.columns(2)
+    with g1:
+        fig, ax = new_fig(5.2, 3.7)
+        metrics = ["MAE", "RMSE"]
+        xs = np.arange(2)
+        w = 0.36
+        for i, name in enumerate((LR_NAME, RF_NAME)):
+            vals = [reg.
