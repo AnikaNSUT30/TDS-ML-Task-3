@@ -224,9 +224,9 @@ def predict_table(r1, r2):
 # ===== [4] HEADER, KPI STRIP & TABS =====
 HERO = f"""<div class="hero"><div class="eyebrow">The Debugging Society · ML-Task-3</div>
 <h1>ML Score Prediction · Round 3</h1>
-<p>Two real scores in. A forecast for Rounds 3–5, your final average and your tier out.</p>
+<p>Forecasting Rounds 3–5, the final average and the performance tier from two real scores.</p>
 <div class="stats"><div><b>2</b><span>Real input rounds</span></div><div><b>4</b><span>Trained models</span></div>
-<div><b>{len(data)}</b><span>Synthetic training rows</span></div><div><b>5</b><span>Interactive views</span></div></div></div>"""
+<div><b>{len(data)}</b><span>Synthetic training rows</span></div></div></div>"""
 logos = [os.path.join(BASE_DIR, n) for n in ("logo.jpg", "logo.png", "banner.jpg", "banner.png")]
 logo_path = next((p for p in logos if os.path.exists(p)), None)
 if logo_path:
